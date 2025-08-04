@@ -1,0 +1,84 @@
+<!-- index.html -->
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Limbo Hotel - Daftar Kamar</title>
+  <style>
+    body { margin: 0; font-family: sans-serif; }
+    header, footer { background-color: #004080; color: white; text-align: center; padding: 20px; }
+    nav { background: #99ccff; text-align: center; padding: 10px; }
+    nav a { color: black; margin: 0 10px; text-decoration: none; }
+    .marquee { background: #cce6ff; padding: 10px; text-align: center; font-weight: bold; }
+    .container { display: flex; min-height: 400px; }
+    .sidebar, .info { background: #e6f0ff; width: 20%; padding: 15px; }
+    .content { background: #f2f9ff; width: 60%; padding: 15px; text-align: center; }
+    .produk-item img { width: 200px; height: auto; }
+    hr { margin: 30px 0; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Limbo Hotel</h1>
+  </header>
+
+  <nav>
+    <a href="index.html">Produk</a> |
+    <a href="transaksi.html">Reservasi</a> |
+    <a href="invoice.html">Invoice</a> |
+    <a href="tentang.html">Tentang/Kontak</a>
+  </nav>
+
+  <div class="marquee">
+    Promo Spesial: Diskon 20% untuk pemesanan kamar deluxe bulan ini!
+  </div>
+
+  <div class="container">
+    <div class="sidebar">
+      <h3>Kategori Kamar</h3>
+      <ul>
+        <li>Kamar Standar</li>
+        <li>Kamar Deluxe</li>
+        <li>Suite</li>
+      </ul>
+    </div>
+
+    <div class="content">
+      <h2>Daftar Kamar</h2>
+      <div class="produk-item">
+        <img src="kamar standar.jpeg" alt="Kamar Standar">
+        <p><b>Kamar Standar</b></p>
+        <p>Harga: Rp 500.000 / malam</p>
+        <p><a href="transaksi.html">Pesan Sekarang</a></p>
+      </div>
+      <hr>
+      <div class="produk-item">
+        <img src="kamar deluxe.jpeg" alt="Kamar Deluxe">
+        <p><b>Kamar Deluxe</b></p>
+        <p>Harga: Rp 750.000 / malam</p>
+        <p><a href="transaksi.html">Pesan Sekarang</a></p>
+      </div>
+      <hr>
+      <div class="produk-item">
+        <img src="kamar suite.jpeg" alt="Suite">
+        <p><b>Suite</b></p>
+        <p>Harga: Rp 1.200.000 / malam</p>
+        <p><a href="transaksi.html">Pesan Sekarang</a></p>
+      </div>
+    </div>
+
+    <div class="info">
+      <h3>Info Hotel</h3>
+      <p>Check-in: 14.00 WIB</p>
+      <p>Check-out: 12.00 WIB</p>
+      <p>Fasilitas: WiFi, Kolam Renang, Sarapan Gratis</p>
+      <img src="PHOTO-2025-05-29-23-54-10.jpg" alt="Promo" style="width:100%; height:auto;">
+    </div>
+  </div>
+
+  <footer>
+    &copy; 2025 Limbo Hotel
+  </footer>
+</body>
+</html>
+

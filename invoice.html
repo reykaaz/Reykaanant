@@ -1,0 +1,79 @@
+<!-- invoice.html -->
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Struk Pemesanan - Limbo Hotel</title>
+  <style>
+    body { margin: 0; font-family: sans-serif; background: #e6f2ff; }
+    header, footer { background-color: #004080; color: white; text-align: center; padding: 20px; }
+    nav { background: #b3d9ff; text-align: center; padding: 10px; }
+    nav a { color: black; margin: 0 10px; text-decoration: none; }
+    .container { padding: 30px; max-width: 600px; margin: auto; background: white; margin-top: 20px; border-radius: 8px; }
+    .row { margin: 10px 0; }
+    .label { font-weight: bold; display: inline-block; width: 150px; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Limbo Hotel</h1>
+  </header>
+
+  <nav>
+    <a href="index.html">Produk</a> |
+    <a href="transaksi.html">Reservasi</a> |
+    <a href="invoice.html">Invoice</a> |
+    <a href="tentang.html">Tentang/Kontak</a>
+  </nav>
+
+  <div class="container">
+    <h2>Struk Pemesanan</h2>
+    <div class="row"><span class="label"> Nama:</span> Reika Ananta <span id="out-nama"></span></div>
+    <div class="row"><span class="label">Email:</span> Reyka.ananta24@gmail.com <span id="out-email"></span></div>
+    <div class="row"><span class="label">Telepon:</span> 082112784143 <span id="out-telp"></span></div>
+    <div class="row"><span class="label">Jenis Kamar:</span> Kamar deluxe <span id="out-kamar"></span></div>
+    <div class="row"><span class="label">Check-in:</span> 2025-08-10<span id="out-checkin"></span></div>
+    <div class="row"><span class="label">Check-out:</span> 2025-08-12<span id="out-checkout"></span></div>
+    <div class="row"><span class="label">Jumlah Kamar:</span> <span id="out-jumlah"></span></div>
+    <div class="row"><span class="label">Total Harga:</span> <span id="out-total"></span></div>
+    <p>Terima kasih atas pemesanan Anda.</p>
+  </div>
+
+  <footer>
+    &copy; 2025 Limbo Hotel
+  </footer>
+
+  <script>
+    function getParams() {
+      const urlParams = new URLSearchParams(window.location.search);
+      return {
+        nama: urlParams.get("nama") || "",
+        email: urlParams.get("email") || "",
+        telp: urlParams.get("telp") || "",
+        kamar: urlParams.get("kamar") || "",
+        checkin: urlParams.get("checkin") || "",
+        checkout: urlParams.get("checkout") || "",
+        jumlah: parseInt(urlParams.get("jumlah")) || 0
+      };
+    }
+
+    const data = getParams();
+
+    document.getElementById("out-nama").textContent = data.nama;
+    document.getElementById("out-email").textContent = data.email;
+    document.getElementById("out-telp").textContent = data.telp;
+    document.getElementById("out-kamar").textContent = data.kamar;
+    document.getElementById("out-checkin").textContent = data.checkin;
+    document.getElementById("out-checkout").textContent = data.checkout;
+    document.getElementById("out-jumlah").textContent = data.jumlah;
+
+    let hargaPerKamar = 0;
+    if (data.kamar === "Kamar Standar") hargaPerKamar = 400000;
+    else if (data.kamar === "Kamar Deluxe") hargaPerKamar = 650000;
+    else if (data.kamar === "Suite") hargaPerKamar = 1000000;
+
+    const total = hargaPerKamar * data.jumlah;
+    document.getElementById("out-total").textContent = isNaN(total) ? "-" : `Rp ${total.toLocaleString('id-ID')}`;
+  </script>
+</body>
+</html>
